@@ -66,7 +66,9 @@ The app can send DMs **as you** with a Slack app's user token, or through a Slac
 
 1. At api.slack.com/apps, create an app for your workspace.
 2. Under **OAuth & Permissions → User Token Scopes**, add `im:write` and `chat:write`.
-3. **Install to Workspace** (an admin may need to approve), then copy the **User OAuth Token** (`xoxp-…`).
+3. **Install to Workspace** (an admin may need to approve), then copy the **User OAuth Token** (`xoxp-…`)
+   from **OAuth & Permissions → OAuth Tokens**. If only a Bot User OAuth Token shows, the user scopes
+   are missing: add them and **Reinstall to Workspace**.
 4. In **Settings…** → **Slack** tab, paste it into **User Token**. It's kept in the Keychain and
    wins over the webhook.
 

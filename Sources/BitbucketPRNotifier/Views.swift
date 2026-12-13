@@ -231,6 +231,7 @@ struct SettingsView: View {
     /// The screen's usable height, less the title bar and a margin.
     private static var maxHeight: CGFloat { (NSScreen.main?.visibleFrame.height ?? 800) - 80 }
 
+    private static let slackAppsPage = URL(string: "https://api.slack.com/apps")!
     private static let tokenHelp = URL(string: "https://id.atlassian.com/manage-profile/security/api-tokens")!
     private static let scopes = [
         "read:user:bitbucket",
@@ -482,6 +483,13 @@ struct SettingsView: View {
                 SecureField("User Token", text: $model.slackToken,
                             prompt: Text("xoxp-…").foregroundStyle(.secondary))
             }
+            labeledRow("") {
+                HStack {
+                    Button("Open Slack Apps Page") { NSWorkspace.shared.open(Self.slackAppsPage) }
+                        .fixedSize()
+                    Spacer()
+                }
+            }
             labeledRow("Webhook URL:") {
                 TextField("Webhook URL", text: $model.slackWebhook,
                           prompt: Text("https://hooks.slack.com/triggers/…").foregroundStyle(.secondary))
@@ -492,7 +500,9 @@ struct SettingsView: View {
         } header: {
             Text("Slack")
         } footer: {
-            Text("With a user token (from a Slack app with the user scopes im:write and chat:write), messages are sent as you. "
+            Text("With a user token, messages are sent as you. Find it on the Slack apps page: your app → OAuth & Permissions → "
+                 + "User OAuth Token (xoxp-…). If only a bot token shows, add the user token scopes im:write and chat:write "
+                 + "and reinstall the app. "
                  + "Otherwise a Slack workflow that starts from a webhook with the variables user_id and message sends them. "
                  + "With neither, the message is copied and the person's DM opens in Slack, using the workspace ID.")
                 .font(.caption).foregroundStyle(.secondary)
